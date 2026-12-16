@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>2つのサイコロ</h1>
+    <p>ボタンをクリックすると、2つのサイコロを振ることができます。</p>
+    <button id="btn">サイコロを振る</button>
+    <p>
+        <img id="diceA" src="dice1.png">
+        <img id="diceB" src="dice6.png">
+    </p>
+
+<script>
+document.getElementById('btn').addEventListener('click', rollDice);
+function rollDice() {
+  let n = Math.random() * 6; /* take random number from 0 to 1 (like 0.2992), and multiply by 6 */
+  let m = Math.random() * 6;
+  n = Math.floor(n) + 1; /* Round n down to the nearest integer (0 to 5), then add 1 so the result is between 1 and 6 */
+  m = Math.floor(m) + 1;
+  document.getElementById('diceA').setAttribute('src', 'dice' + n + '.png');
+  document.getElementById('diceB').setAttribute('src', 'dice' + m + '.png');
+}
+</script>
+    
+</body>
+</html>
